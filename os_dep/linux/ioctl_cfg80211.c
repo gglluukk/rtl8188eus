@@ -1683,7 +1683,11 @@ static int cfg80211_rtw_add_key(struct wiphy *wiphy,
 #endif
 	, u8 key_index
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+	, enum nl80211_key_type pairwise
+#else
 	, bool pairwise
+#endif
 #endif
 	, const u8 *mac_addr, struct key_params *params)
 {
@@ -1838,7 +1842,11 @@ static int cfg80211_rtw_get_key(struct wiphy *wiphy,
 #endif
 	, u8 keyid
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+        , enum nl80211_key_type pairwise
+#else
 	, bool pairwise
+#endif
 #endif
 	, const u8 *mac_addr, void *cookie
 	, void (*callback)(void *cookie, struct key_params *))
@@ -2013,7 +2021,13 @@ static int cfg80211_rtw_del_key(struct wiphy *wiphy,
         , int link_id,
 #endif
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) || defined(COMPAT_KERNEL_RELEASE)
-				u8 key_index, bool pairwise, const u8 *mac_addr)
+				u8 key_index,
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0))
+                                enum nl80211_key_type pairwise,
+#else
+                                bool pairwise,
+#endif
+                                const u8 *mac_addr)
 #else	/* (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) */
 				u8 key_index, const u8 *mac_addr)
 #endif /* (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 37)) */
